@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Pafta</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+<meta name="description" content="Haritacılar için cep uygulaması: DXF, DWG, KML ve GML çizimlerini uydu görüntüsünde açın, ITRF koordinatlı nokta ve alan üretin.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pafta">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1d1c" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="map" aria-label="Harita"></div>
+<div id="cross" aria-hidden="true">
+  <svg viewBox="-40 -40 80 80" width="80" height="80"><g fill="none"><path d="M-30 0H-7M7 0H30M0-30V-7M0 7V30" stroke="#000" stroke-width="4.5"/><path d="M-30 0H-7M7 0H30M0-30V-7M0 7V30" stroke="#fff" stroke-width="2"/><circle r="1.6" fill="#fff" stroke="#000"/></g></svg>
+  <div id="snap"><i></i><b id="snapt"></b></div>
+</div>
+<button id="strip" type="button" aria-label="Koordinat ve koordinat sistemi">
+  <span class="co"><i id="c1k">Y</i><b id="c1"></b></span><span class="co"><i id="c2k">X</i><b id="c2"></b></span><em id="crs"></em>
+</button>
+<div class="fabs">
+  <button id="base" class="fab" type="button" aria-label="Altlık ve görünüm"></button>
+  <button id="gps" class="fab" type="button" aria-label="Konumum"></button>
+  <button id="undo" class="fab" type="button" aria-label="Geri al" hidden></button>
+  <button id="redo" class="fab" type="button" aria-label="Yinele" hidden></button>
+</div>
+<div id="scalebar" aria-hidden="true"><span id="scalet"></span><i id="scale"></i></div>
+<div id="dock"></div>
+<div id="sheets"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="busy" hidden><i></i><span></span></div>
+<input id="file" type="file" multiple hidden aria-label="Dosya seç">
+<script type="module" src="app.js"></script>
+</body>
+</html>

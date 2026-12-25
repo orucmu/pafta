@@ -1,0 +1,8 @@
+node_modules/
+test/tmp/
+test/out/
+test/shots/
+test/cad/
+test/_*.mjs
+node_modules
+test/cad

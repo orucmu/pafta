@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document id="root_doc">
+<Schema name="parsel" id="parsel">
+	<SimpleField name="ADA" type="string"></SimpleField>
+	<SimpleField name="PARSEL" type="string"></SimpleField>
+	<SimpleField name="MAHALLE" type="string"></SimpleField>
+</Schema>
+<Folder><name>parsel</name>
+  <Placemark id="parsel.1">
+	<name>1247/1</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#parsel">
+		<SimpleData name="ADA">1247</SimpleData>
+		<SimpleData name="PARSEL">1</SimpleData>
+		<SimpleData name="MAHALLE">Işıklar</SimpleData>
+	</SchemaData></ExtendedData>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>30.480687481046,39.7452132314605 30.4811568467385,39.745321887167 30.4809624742769,39.7458222402348 30.4804931055414,39.7457135927766 30.480687481046,39.7452132314605</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="parsel.2">
+	<name>1247/2</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#parsel">
+		<SimpleData name="ADA">1247</SimpleData>
+		<SimpleData name="PARSEL">2</SimpleData>
+		<SimpleData name="MAHALLE">Işıklar</SimpleData>
+	</SchemaData></ExtendedData>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>30.4811568467385,39.745321887167 30.4815703314235,39.7454175962468 30.4813759734275,39.7459179589402 30.4809624742769,39.7458222402348 30.4811568467385,39.745321887167</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="parsel.3">
+	<name>1247/3</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#parsel">
+		<SimpleData name="ADA">1247</SimpleData>
+		<SimpleData name="PARSEL">3</SimpleData>
+		<SimpleData name="MAHALLE">Işıklar</SimpleData>
+	</SchemaData></ExtendedData>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>30.4815703314235,39.7454175962468 30.4821179261469,39.7455443598736 30.4819235600446,39.7460447144934 30.4813759734275,39.7459179589402 30.4815703314235,39.7454175962468</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="parsel.4">
+	<name>1247/4</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#parsel">
+		<SimpleData name="ADA">1247</SimpleData>
+		<SimpleData name="PARSEL">4</SimpleData>
+		<SimpleData name="MAHALLE">Işıklar</SimpleData>
+	</SchemaData></ExtendedData>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>30.4821179261469,39.7455443598736 30.4825425970475,39.7456426579363 30.4823482337553,39.7461430132418 30.4819235600446,39.7460447144934 30.4821179261469,39.7455443598736</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="parsel.5">
+	<name>1247/5</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#parsel">
+		<SimpleData name="ADA">1247</SimpleData>
+		<SimpleData name="PARSEL">5</SimpleData>
+		<SimpleData name="MAHALLE">Işıklar</SimpleData>
+	</SchemaData></ExtendedData>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>30.4825425970475,39.7456426579363 30.4830343122862,39.7457564729409 30.4828399523105,39.7462568380467 30.4823482337553,39.7461430132418 30.4825425970475,39.7456426579363</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="parsel.6">
+	<name>1247/6</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#parsel">
+		<SimpleData name="ADA">1247</SimpleData>
+		<SimpleData name="PARSEL">6</SimpleData>
+		<SimpleData name="MAHALLE">Işıklar</SimpleData>
+	</SchemaData></ExtendedData>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>30.4804931055414,39.7457135927766 30.4809624742769,39.7458222402348 30.4807513529139,39.7463657315596 30.4802819808048,39.7462570832781 30.4804931055414,39.7457135927766</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="parsel.7">
+	<name>1247/7</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#parsel">
+		<SimpleData name="ADA">1247</SimpleData>
+		<SimpleData name="PARSEL">7</SimpleData>
+		<SimpleData name="MAHALLE">Işıklar</SimpleData>
+	</SchemaData></ExtendedData>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>30.4809624742769,39.7458222402348 30.4813759734275,39.7459179589402 30.4811648433694,39.7464614510387 30.4807513529139,39.7463657315596 30.4809624742769,39.7458222402348</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="parsel.8">
+	<name>1247/8</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#parsel">
+		<SimpleData name="ADA">1247</SimpleData>
+		<SimpleData name="PARSEL">8</SimpleData>
+		<SimpleData name="MAHALLE">Işıklar</SimpleData>
+	</SchemaData></ExtendedData>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>30.4813759734275,39.7459179589402 30.4819235600446,39.7460447144934 30.4817124455892,39.746588207504 30.4811648433694,39.7464614510387 30.4813759734275,39.7459179589402</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="parsel.9">
+	<name>1247/9</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#parsel">
+		<SimpleData name="ADA">1247</SimpleData>
+		<SimpleData name="PARSEL">9</SimpleData>
+		<SimpleData name="MAHALLE">Işıklar</SimpleData>
+	</SchemaData></ExtendedData>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>30.4819235600446,39.7460447144934 30.4823482337553,39.7461430132418 30.4821371224151,39.7466865160036 30.4817124455892,39.746588207504 30.4819235600446,39.7460447144934</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="parsel.10">
+	<name>1247/10</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#parsel">
+		<SimpleData name="ADA">1247</SimpleData>
+		<SimpleData name="PARSEL">10</SimpleData>
+		<SimpleData name="MAHALLE">Işıklar</SimpleData>
+	</SchemaData></ExtendedData>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>30.4823482337553,39.7461430132418 30.4828399523105,39.7462568380467 30.4826288444419,39.7468003326646 30.4821371224151,39.7466865160036 30.4823482337553,39.7461430132418</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+</Folder>
+</Document></kml>

@@ -1,0 +1,22 @@
+import {createRequire} from 'module'; import fs from 'fs'; import {serve} from './serve.mjs';
+const {chromium,devices}=createRequire('/')('playwright');
+const srv=await serve('docs',8123), b=await chromium.launch(), out='test/shots/'; fs.mkdirSync(out,{recursive:true});
+const cx=await b.newContext({...devices['iPhone 14'],locale:'tr-TR',geolocation:{latitude:39.7456,longitude:30.4815,accuracy:6},permissions:['geolocation'],colorScheme:process.argv[2]||'light'});
+const p=await cx.newPage(); p.setDefaultTimeout(4000); p.on('console',m=>m.type()==='error'&&console.log('KONSOL',m.text())); p.on('pageerror',e=>console.log('SAYFA HATASI',e.stack));
+await cx.route(/arcgisonline|openstreetmap/,r=>{const u=r.request().url(),h=[...u].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%6; /World_Imagery/.test(u)?r.fulfill({contentType:'image/jpeg',headers:{'access-control-allow-origin':'*'},body:fs.readFileSync(`test/karo/${h}.jpg`)}):r.fulfill({status:404})});
+const S=async n=>{await p.waitForTimeout(500);await p.screenshot({path:out+n+'.png',scale:'css'});console.log(n)};
+const tap=t=>p.getByRole('button',{name:t}).first().click();
+await p.goto('http://localhost:8123/'); await p.waitForSelector('body.ready'); await S('01-karsilama');
+await tap('Örnek çizimi göster'); await p.waitForTimeout(900); await S('02-ornek'); await p.locator('#file').setInputFiles('test/data/ornek.dxf'); await p.getByRole('radio',{name:/TM30/}).click(); await tap('Haritaya ekle'); await p.waitForTimeout(700);
+await p.touchscreen.tap(238,325); await p.waitForTimeout(400); await S('03-oge');
+await tap('Kapat'); await tap('Katmanlar'); await p.getByRole('button',{name:/ornek/}).last().click(); await S('04-katmanlar');
+await tap('Kapat'); await tap('Paylaş'); await S('05-paylas'); await tap('Kapat');
+await p.locator('#file').setInputFiles('test/data/halihazir.dxf'); await p.waitForTimeout(900); await S('06-iceaktar');
+await p.getByRole('radio',{name:/TM30/}).click(); await p.waitForTimeout(700); await S('07-iceaktar30'); await tap('Haritaya ekle'); await p.waitForTimeout(400);
+await tap('Çiz'); await S('08-ciz');
+await tap('Nokta koy'); await p.mouse.move(195,300); for(const [dx,dy] of [[-90,10],[-20,-80],[70,-10]]){await p.evaluate(([x,y])=>{const v=pafta.view,c=v.getCenter(),r=v.getResolution();v.setCenter([c[0]-x*r,c[1]+y*r])},[dx,dy]);await p.waitForTimeout(120);await tap('Nokta koy')}
+await p.evaluate(()=>{const v=pafta.view,c=v.getCenter(),r=v.getResolution();v.setCenter([c[0]+30*r,c[1]+30*r])}); await S('09-cizim');
+await tap('Semt ve mesafe'); await S('10-semt'); await tap('Kapat'); await tap('Bitir'); await S('11-alan');
+await tap('Düzenle'); await S('12-duzenle'); await tap('Bitti'); await tap('Bul'); await p.waitForTimeout(600); await S('13-bul'); await p.locator('#dock').getByRole('button',{name:'Kapat'}).click();
+await tap('Altlık ve görünüm'); await S('14-gorunum'); await tap('Kapat'); await tap('Koordinat ve koordinat sistemi'); await S('15-koordinat');
+await b.close(); srv.close();
