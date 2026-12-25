@@ -273,7 +273,6 @@ function near(c, r, cb) {
   const ext = [c[0] - r, c[1] - r, c[0] + r, c[1] + r];
   for (const d of S.datasets) if (d.visible) d.src.forEachFeatureInExtent(ext, f => { if (shown(f)) cb(f); });
 }
-/** Dokunulan öğe: nokta > çizgi/kenar > en küçük alan */
 /** Adı olmayan alanın içindeki yazı (CAD çizimlerinde ada/parsel no ayrı bir yazıdır) */
 export function nameOf(f) {
   const nm = f.get('name'), g = f.getGeometry();
@@ -283,22 +282,23 @@ export function nameOf(f) {
   if (t.length > 12) return '';
   return t.find(x => /^\d+\s*[\/-]\s*\d+$/.test(x)) || t.find(x => /^\d+$/.test(x)) || t[0] || '';
 }
+/** Dokunulan öğe: nokta > çizgi/kenar > kendi çizdiğim alan > en küçük alan. Seçili öğeye yeniden dokununca altındaki gelir. */
 export function hit(c) {
-  const res = view.getResolution(), r = 20 * res;
-  let best = null, score = 1e18;
+  const res = view.getResolution(), r = 20 * res, found = [];
   near(c, r, f => {
     const g = f.getGeometry(), t = g.getType();
     let s;
-    if (f.get('txt')) { const e = g.getCoordinates(); s = dist(e, c) < r ? 3e8 + dist(e, c) : 1e18; }
+    if (f.get('txt')) { const e = g.getCoordinates(); s = dist(e, c) < r ? 1e17 + dist(e, c) : 1e18; }
     else if (/Point/.test(t)) { const d = dist(g.getClosestPoint(c), c); s = d < r ? d / res : 1e18; }
     else {
       const d = dist(g.getClosestPoint(c), c);
-      if (/Polygon/.test(t)) s = g.intersectsCoordinate(c) ? 1e6 + g.getArea() / 1e3 : 1e18; else s = d < r * .7 ? 1e3 + d / res : 1e18;
+      if (/Polygon/.test(t)) s = g.intersectsCoordinate(c) ? (f.ds.kind === 'draw' ? 1e6 : 1e12) + g.getArea() / 1e3 : 1e18; else s = d < r * .7 ? 1e3 + d / res : 1e18;
       if (/Polygon/.test(t) && s === 1e18) { let m = 1e18; eachPath(g, (p, cl) => { for (let i = 0; i < p.length; i++) m = Math.min(m, dist(nearestOnSeg(c, p[i], p[(i + 1) % p.length]), c)); }); if (m < r * .6) s = 2e3 + m / res; }
     }
-    if (s < score) { score = s; best = f; }
+    if (s < 1e18) found.push([s, f]);
   });
-  return best;
+  found.sort((a, b) => a[0] - b[0]);
+  return found.length ? found[(found.findIndex(x => x[1] === S.sel) + 1) % found.length][1] : null;
 }
 
 // Merkez hareketini kare başına bir kez duyur

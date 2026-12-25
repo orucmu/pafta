@@ -65,6 +65,21 @@ T.duzenle=async()=>{const p=await open();p.log=[];await p.demo();await p.go(5412
   await p.tap('Sil');ck(p,'öğe silindi',await p.n()===24);await p.locator('#toast').getByRole('button').click();ck(p,'silme geri alındı',await p.n()===25);
   return p};
 
+T.sil=async()=>{const p=await open();p.log=[];await p.demo();const n0=await p.n(),mode=()=>p.evaluate(()=>document.body.dataset.mode);
+  const bt=t=>p.locator('#dock').getByRole('button',{name:t,exact:true}),kose=async a=>{for(const c of a){await p.go(...c,19);await bt('Nokta koy').click();await p.waitForTimeout(60)}};
+  await p.tap('Çiz');ck(p,'boşken Vazgeç açık',await bt('Vazgeç').isEnabled()&&await bt('Bitir').count()===0);await bt('Vazgeç').click();ck(p,'Vazgeç çizimden çıkarıyor',await mode()==='');
+  await p.tap('Çiz');await kose([[541500,4401300],[541540,4401300]]);await bt('Vazgeç').click();ck(p,'iki noktayla da çıkılıyor',await mode()===''&&await p.n()===n0);
+  await p.locator('#toast').getByRole('button',{name:'Geri al'}).click();ck(p,'yanlışlıkla silinen taslak geri geliyor',await mode()==='draw'&&await bt('Vazgeç').count()===1);
+  await kose([[541540,4401340]]);ck(p,'üç noktada Bitir ve Çizimi sil var',await bt('Bitir').isEnabled()&&await bt('Çizimi sil').isVisible());
+  await p.screenshot({path:'test/out/app/sil-1.png'});await bt('Çizimi sil').click();ck(p,'Çizimi sil taslağı kaldırıyor',await mode()===''&&await p.n()===n0);
+  // kendi alanım açılan dosyadaki parsellerin üstünde
+  const e=await p.evaluate(()=>{const f=pafta.S.datasets[0].src.getFeatures().filter(f=>f.get('lay')==='PARSEL')[0],x=f.getGeometry().getExtent();return [[x[0]-9,x[1]-9],[x[2]+9,x[1]-9],[x[2]+9,x[3]+9],[x[0]-9,x[3]+9]].map(c=>pafta.fromMap('EPSG:5254',c)).concat([pafta.fromMap('EPSG:5254',f.getGeometry().getInteriorPoint().getCoordinates().slice(0,2))])});
+  await p.evaluate(()=>{pafta.S.snap=false});await p.tap('Çiz');await kose(e.slice(0,4));await bt('Bitir').click();await p.waitForSelector('.hero');await p.tap('Kapat');await p.waitForTimeout(400);
+  await p.go(...e[4],19);const dok=async()=>{const q=await p.evaluate(c=>pafta.map.getPixelFromCoordinate(pafta.toMap('EPSG:5254',c)),e[4]);await p.touchscreen.tap(...q);await p.waitForTimeout(750);return p.inputValue('#fname')};
+  const a=await dok();ck(p,'dokununca önce kendi alanım seçiliyor',a==='Alan 1',a);await p.screenshot({path:'test/out/app/sil-2.png'});const b=await dok();ck(p,'yeniden dokununca alttaki parsel',b!=='Alan 1'&&!!b,b);let c=b;for(let i=0;i<4&&c!=='Alan 1';i++)c=await dok();ck(p,'sonra yine kendi alanım',c==='Alan 1',c);
+  await p.locator('.acts .del').click();await p.waitForTimeout(300);ck(p,'Sil alanı siliyor, parseller duruyor',await p.n()===n0,await p.n());await p.waitForTimeout(700);await p.reload();await p.waitForSelector('body.ready');ck(p,'kapatıp açınca da silinmiş',await p.n()===n0,await p.n());
+  return p};
+
 T.olc=async()=>{const p=await open();p.log=[];await p.demo();await p.go(541200,4401350,20);
   await p.tap('Çiz');await p.tap('Çizgi','radio');await p.go(541200.3,4401350.2,0);await p.tap('Nokta koy');
   let s=await p.evaluate(()=>1);await p.tap('Semt ve mesafe');await p.fill('#pg','100');await p.fill('#pd','25,5');await p.tap('Noktayı ekle');await p.waitForTimeout(350);

@@ -1,5 +1,5 @@
 // Uygulama dosyaları sürümlü önbellekte, bakılan karolar ayrı ve sınırlı bir önbellekte tutulur.
-const V = '5de979c101', FILES = ["app.css","app.js","icon-180.png","icon-192.png","icon-512.png","index.html","manifest.webmanifest","parca-KHEUQDUK.js","parca-XF6VDEC6.js","sofia-latin-ext.woff2","sofia-latin.woff2"], APP = 'pafta-' + V, MAX = 2500;
+const V = 'ce0b954e29', FILES = ["app.css","app.js","icon-180.png","icon-192.png","icon-512.png","index.html","manifest.webmanifest","parca-KHEUQDUK.js","parca-XF6VDEC6.js","sofia-latin-ext.woff2","sofia-latin.woff2"], APP = 'pafta-' + V, MAX = 2500;
 // Karolar iki haftalık dönemlerle saklanır: internet varken görüntü tazelenir, yokken önceki dönem de kullanılır
 const now = () => Math.floor(Date.now() / 12096e5), box = n => 'karo-' + n;
 const HOSTS = /(^|\.)(arcgisonline\.com|tile\.openstreetmap\.org)$/;

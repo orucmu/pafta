@@ -65,13 +65,13 @@ function panel() {
   for (const k in live) delete live[k];
   const snapChip = chip(S.snap ? 'Yakalama açık' : 'Yakalama kapalı', () => { S.snap = !S.snap; savePrefs(); dock(); }, { pressed: S.snap });
   if (m.t === 'draw') {
-    const P = m.kind === 'Point', n = m.pts.length;
+    const P = m.kind === 'Point', n = m.pts.length, full = P || n >= (m.kind === 'Polygon' ? 3 : 2);
     const tabs = seg([['Point', 'Nokta'], ['LineString', 'Çizgi'], ['Polygon', 'Alan']], m.kind, k => { if (m.pts.length && k === 'Point') m.pts = []; m.kind = k; dock(); }, 'Çizim türü');
     return h('div', { class: 'panel' }, tabs,
       P ? h('div', { class: 'stats one' }, h('label', { class: 'inline' }, h('span', null, 'Nokta adı'), h('input', { id: 'pname', value: S.nextPoint, autocomplete: 'off', autocapitalize: 'characters', oninput: e => { S.nextPoint = e.target.value; savePrefs(); } })))
         : h('div', { class: 'stats' }, stat('len', 'Kenar'), stat('brg', 'Semt'), stat('sum', m.kind === 'Polygon' ? 'Alan' : 'Toplam')),
-      h('div', { class: 'chips' }, chip('Koordinat yaz', () => coordSheet(), { icon: 'list' }), !P && chip('Semt ve mesafe', () => polarSheet(), { disabled: !n }), chip('GPS konumum', gpsPoint, { icon: 'gps' }), snapChip),
-      bar(side('undo', 'Geri al', back, !n && !(P && m.made)), h('button', { type: 'button', class: 'place', id: 'place', onclick: () => { update(); place(target.c); } }, live.place = h('span', null, 'Nokta koy')), side('check', 'Bitir', finish, !P && n < (m.kind === 'Polygon' ? 3 : 2))));
+      h('div', { class: 'chips' }, !P && full && chip('Çizimi sil', discard, { icon: 'trash' }), chip('Koordinat yaz', () => coordSheet(), { icon: 'list' }), !P && chip('Semt ve mesafe', () => polarSheet(), { disabled: !n }), chip('GPS konumum', gpsPoint, { icon: 'gps' }), snapChip),
+      bar(side('undo', 'Geri al', back, !n && !(P && m.made)), h('button', { type: 'button', class: 'place', id: 'place', onclick: () => { update(); place(target.c); } }, live.place = h('span', null, 'Nokta koy')), full ? side('check', 'Bitir', finish) : side('close', 'Vazgeç', discard)));
   }
   if (m.t === 'measure') return h('div', { class: 'panel' }, h('div', { class: 'stats quad' }, stat('len', 'Kenar'), stat('brg', 'Semt'), stat('sum', 'Toplam'), stat('area', 'Alan')),
     h('div', { class: 'chips' }, chip('Temizle', () => { m.pts = []; dock(); }, { disabled: !m.pts.length }), chip('Alan olarak kaydet', () => { const p = m.pts; m = { t: 'draw', kind: 'Polygon', pts: p }; finish(); }, { disabled: m.pts.length < 3 }), snapChip),
@@ -104,6 +104,8 @@ function place(c) {
   m.pts.push(p); navigator.vibrate?.(8); dock();
 }
 function back() { if (m.kind === 'Point' && m.t === 'draw') { if (m.made) { doUndo(); m.made--; } } else m.pts.pop(); dock(); }
+/** Bitmemiş çizimi bırakır; yanlışlıkla basılırsa kaldığı yerden sürer */
+function discard() { const k = m; stop(); if (k.pts.length) toast('Çizim silindi', 'Geri al', () => { closeSheet(); S.sel = null; emit('select'); m = k; dock(); }); }
 function finish() {
   if (m.kind === 'Point') return stop();
   const P = m.kind === 'Polygon', lay = P ? 'Alanlar' : 'Çizgiler', ds = drawDs(); sub(ds, lay);
